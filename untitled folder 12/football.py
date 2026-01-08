@@ -7,9 +7,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import threading
 
-# =========================
-# 1. Load & Train Model
-# =========================
+# to train the model 
+
 def train_model():
     df = pd.read_csv("football_matches.csv")
     
@@ -47,9 +46,8 @@ def train_model():
     model.fit(X, y)
     return model
 
-# =========================
-# 2. Football Predictor UI
-# =========================
+# the base ui 
+
 class FootballPredictorUI:
     def __init__(self, root):
         self.root = root
@@ -323,9 +321,7 @@ class FootballPredictorUI:
         except Exception as e:
             messagebox.showerror("Prediction Error", f"Error: {str(e)}")
 
-# =========================
-# 3. Run Application
-# =========================
+#run the code
 if __name__ == "__main__":
     root = tk.Tk()
     app = FootballPredictorUI(root)
